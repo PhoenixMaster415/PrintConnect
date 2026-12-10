@@ -42,9 +42,11 @@
   --status-out-border: #fca5a5;
   --status-out-dot: #ef4444;
 
-  /* iPhone 15 Plus logical dimensions (430px x 932px) */
+  /* iPhone 15 Plus logical dimensions (430px x 932px CSS viewport) */
   --app-width: 430px;
+  --app-height: 932px;
   --app-min-height: 932px;
+  --bezel-width: 10px;
   --font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 
   --radius-sm: 8px;
@@ -65,27 +67,49 @@
   -webkit-tap-highlight-color: transparent;
 }
 
+html {
+  overflow-x: hidden;
+  -webkit-text-size-adjust: 100%;
+}
+
 body {
   font-family: var(--font-family);
-  background-color: #e2e8f0;
+  background-color: #dce3ec;
   color: var(--color-gray-900);
   line-height: 1.45;
   -webkit-font-smoothing: antialiased;
   min-height: 100vh;
+  min-height: 100dvh;
+  overflow-x: hidden;
   display: flex;
   justify-content: center;
   align-items: flex-start;
 }
 
-/* --- iPhone 15 Plus Mobile Container Frame --- */
+/* --- iPhone 15 Plus Stage & Hardware Bezel Wrapper --- */
+.iphone-stage {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.iphone-device {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+/* --- iPhone 15 Plus Mobile Container Frame (430px x 932px) --- */
 .app-frame {
   width: 100%;
   max-width: var(--app-width);
   background-color: var(--color-ios-bg);
   min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   flex-direction: column;
   position: relative;
+  overflow-x: hidden;
   box-shadow: 0 0 32px rgba(15, 45, 89, 0.14);
 }
 
@@ -93,11 +117,74 @@ body {
 .app-header {
   background-color: var(--color-navy);
   color: var(--color-white);
-  padding: 14px 18px 16px;
+  padding: calc(12px + env(safe-area-inset-top)) 18px 14px;
   position: sticky;
   top: 0;
   z-index: 20;
+  flex-shrink: 0;
   box-shadow: var(--shadow-sm);
+}
+
+/* iPhone 15 Plus Status Bar & Dynamic Island (shown inside desktop frame only) */
+.ios-status-bar {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  height: 44px;
+  padding: 2px 4px 8px;
+  margin-bottom: 4px;
+  position: relative;
+  color: var(--color-white);
+  user-select: none;
+}
+
+.ios-status-time {
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  width: 58px;
+  text-align: left;
+  padding-left: 6px;
+}
+
+.ios-dynamic-island {
+  width: 118px;
+  height: 31px;
+  background-color: #000000;
+  border-radius: 20px;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  flex-shrink: 0;
+}
+
+.ios-status-icons {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  width: 72px;
+  padding-right: 4px;
+}
+
+/* iPhone 15 Plus Home Indicator Bar (shown inside desktop frame only) */
+.ios-home-indicator {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  height: 20px;
+  background-color: rgba(255, 255, 255, 0.96);
+  flex-shrink: 0;
+  z-index: 30;
+}
+
+.ios-home-indicator.is-login-view {
+  background-color: var(--color-ios-bg);
+}
+
+.ios-home-indicator-pill {
+  width: 134px;
+  height: 5px;
+  border-radius: var(--radius-full);
+  background-color: rgba(15, 23, 42, 0.28);
 }
 
 .header-top-row {
@@ -183,11 +270,18 @@ body {
 /* --- Main Scrollable Content Area --- */
 .app-main {
   flex: 1;
-  padding: 18px 16px 28px;
+  padding: 15px 16px 22px;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 14px;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
   animation: fadeIn 0.18s ease-out;
+}
+
+.app-main::-webkit-scrollbar {
+  display: none;
 }
 
 @keyframes fadeIn {
@@ -210,13 +304,13 @@ body {
   background-color: #E3EFFB;
   border: 1px solid var(--color-gray-200);
   border-radius: var(--radius-lg);
-  padding: 24px 18px 20px;
+  padding: 20px 18px 18px;
   text-align: center;
   box-shadow: var(--shadow-sm);
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
 }
 
 .home-logo-icon {
@@ -373,6 +467,7 @@ body {
   display: flex;
   flex-direction: column;
   gap: 2px;
+  min-width: 0;
 }
 
 .menu-card-title {
@@ -437,7 +532,7 @@ body {
   border: 1px solid var(--color-gray-200);
   border-radius: var(--radius-md);
   padding: 12px 38px 12px 42px;
-  font-size: 0.95rem;
+  font-size: 1rem;
   font-family: inherit;
   color: var(--color-gray-900);
   outline: none;
@@ -473,6 +568,11 @@ body {
   gap: 8px;
   overflow-x: auto;
   padding-bottom: 2px;
+  scrollbar-width: none;
+}
+
+.filter-pills::-webkit-scrollbar {
+  display: none;
 }
 
 .pill-btn {
@@ -481,11 +581,15 @@ body {
   color: var(--color-gray-700);
   font-size: 0.78rem;
   font-weight: 600;
-  padding: 6px 13px;
+  padding: 7px 13px;
   border-radius: var(--radius-full);
   cursor: pointer;
   white-space: nowrap;
   transition: all 0.15s ease;
+}
+
+.pill-btn:active {
+  transform: scale(0.97);
 }
 
 .pill-btn:hover {
@@ -556,6 +660,7 @@ body {
   display: flex;
   flex-direction: column;
   gap: 3px;
+  min-width: 0;
 }
 
 .location-card-name {
@@ -730,6 +835,7 @@ body {
   display: flex;
   flex-direction: column;
   gap: 4px;
+  min-width: 0;
 }
 
 .printer-avail-name {
@@ -829,6 +935,7 @@ body {
   font-size: 0.74rem;
   color: var(--color-gray-500);
   font-weight: 500;
+  min-width: 0;
 }
 
 .printer-card-btns {
@@ -940,6 +1047,8 @@ body {
 .info-row {
   display: flex;
   justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
   font-size: 0.84rem;
   padding-bottom: 6px;
   border-bottom: 1px solid var(--color-gray-100);
@@ -953,12 +1062,15 @@ body {
 .info-label {
   color: var(--color-gray-500);
   font-weight: 500;
+  flex-shrink: 0;
 }
 
 .info-value {
   color: var(--color-gray-900);
   font-weight: 700;
   text-align: right;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .paper-progress-track {
@@ -1478,10 +1590,11 @@ body {
   width: 100%;
   background-color: rgba(255, 255, 255, 0.96);
   backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   border-top: 1px solid var(--color-gray-200);
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  padding: 8px 8px 12px;
+  padding: 8px 8px calc(10px + env(safe-area-inset-bottom));
   z-index: 30;
   flex-shrink: 0;
   box-shadow: 0 -2px 12px rgba(15, 45, 89, 0.05);
@@ -1501,7 +1614,11 @@ body {
   cursor: pointer;
   padding: 4px 6px;
   border-radius: var(--radius-sm);
-  transition: color 0.15s ease;
+  transition: color 0.15s ease, transform 0.12s ease;
+}
+
+.nav-item:active {
+  transform: scale(0.95);
 }
 
 .nav-item:hover {
@@ -1531,7 +1648,7 @@ body {
   align-items: flex-end;
   justify-content: center;
   z-index: 50;
-  padding: 0 12px 12px;
+  padding: 0 12px calc(12px + env(safe-area-inset-bottom));
 }
 
 .modal-content {
@@ -1539,11 +1656,21 @@ body {
   width: 100%;
   max-width: var(--app-width);
   border-radius: var(--radius-lg);
-  padding: 20px;
+  padding: 12px 20px 20px;
   box-shadow: var(--shadow-lg);
   animation: slideUp 0.2s ease-out;
-  max-height: 90vh;
+  max-height: 84%;
   overflow-y: auto;
+}
+
+.modal-content::before {
+  content: "";
+  display: block;
+  width: 36px;
+  height: 4px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-gray-300);
+  margin: 0 auto 12px;
 }
 
 @keyframes slideUp {
@@ -1596,7 +1723,7 @@ body {
 .modal-textarea {
   width: 100%;
   padding: 10px 12px;
-  font-size: 0.88rem;
+  font-size: 1rem;
   font-family: inherit;
   border: 1px solid var(--color-gray-300);
   border-radius: var(--radius-sm);
@@ -1806,20 +1933,106 @@ body {
   100% { opacity: 0; transform: translate(-50%, -10px); }
 }
 
-/* Desktop preview frame styled around iPhone 15 Plus dimensions (430px x 932px) */
+/* Desktop preview frame: authentic iPhone 15 Plus portrait proportions (430px x 932px viewport) */
 @media (min-width: 480px) {
   body {
-    padding: 20px 0;
+    padding: 16px;
     align-items: center;
+    justify-content: center;
   }
+
+  .iphone-stage {
+    display: block;
+    position: relative;
+    width: calc(var(--app-width) + var(--bezel-width) * 2);
+    height: calc(var(--app-height) + var(--bezel-width) * 2);
+    flex-shrink: 0;
+  }
+
+  .iphone-device {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: calc(var(--app-width) + var(--bezel-width) * 2);
+    height: calc(var(--app-height) + var(--bezel-width) * 2);
+    padding: var(--bezel-width);
+    border-radius: 58px;
+    background: linear-gradient(145deg, #2c2c2e 0%, #1c1c1e 48%, #121214 100%);
+    box-shadow:
+      0 26px 60px rgba(15, 23, 42, 0.28),
+      0 6px 18px rgba(15, 23, 42, 0.16),
+      inset 0 0 0 1.5px rgba(255, 255, 255, 0.14);
+    transform-origin: top left;
+    flex-shrink: 0;
+  }
+
+  /* Subtle iPhone 15 Plus side hardware buttons */
+  .iphone-device::before {
+    content: "";
+    position: absolute;
+    left: -3px;
+    top: 175px;
+    width: 3px;
+    height: 54px;
+    border-radius: 2px 0 0 2px;
+    background-color: #2c2c2e;
+    box-shadow: 0 72px 0 #2c2c2e, 0 -46px 0 -0.2px #2c2c2e;
+  }
+
+  .iphone-device::after {
+    content: "";
+    position: absolute;
+    right: -3px;
+    top: 215px;
+    width: 3px;
+    height: 82px;
+    border-radius: 0 2px 2px 0;
+    background-color: #2c2c2e;
+  }
+
   .app-frame {
-    border-radius: 36px;
-    border: 6px solid #1e293b;
+    width: var(--app-width);
+    max-width: var(--app-width);
+    height: var(--app-height);
+    min-height: var(--app-height);
+    border-radius: 48px;
     overflow: hidden;
-    height: min(var(--app-min-height), calc(100vh - 40px));
-    min-height: 0;
+    box-shadow: inset 0 0 0 1px rgba(15, 23, 42, 0.18);
   }
+
+  .app-header {
+    padding: 8px 18px 14px;
+  }
+
+  .ios-status-bar {
+    display: flex;
+  }
+
+  .bottom-nav {
+    padding: 8px 8px 4px;
+  }
+
+  .ios-home-indicator {
+    display: flex;
+  }
+
   .app-main {
     overflow-y: auto;
+    overflow-x: hidden;
+  }
+
+  /* Keep modals and toast strictly inside the 430x932 iPhone 15 Plus screen */
+  .modal-overlay {
+    position: absolute;
+    inset: 0;
+    border-radius: 48px;
+    padding: 0 12px 18px;
+  }
+
+  .toast-notice {
+    position: absolute;
+    bottom: 92px;
+    width: max-content;
+    max-width: calc(var(--app-width) - 36px);
   }
 }

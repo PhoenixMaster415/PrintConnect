@@ -675,6 +675,11 @@ function updateBottomNav() {
     bottomNav.style.display = currentView === "login" ? "none" : "";
   }
 
+  const homeIndicator = document.getElementById("ios-home-indicator");
+  if (homeIndicator) {
+    homeIndicator.classList.toggle("is-login-view", currentView === "login");
+  }
+
   const homeBtn = document.getElementById("nav-home-btn");
   const printersBtn = document.getElementById("nav-printers-btn");
   const mapBtn = document.getElementById("nav-map-btn");
@@ -2224,7 +2229,39 @@ function escapeHtml(text) {
 // INITIALIZATION
 // ==========================================================================
 
+/**
+ * Keeps the iPhone 15 Plus preview frame (430x932 CSS viewport + 10px narrow bezel)
+ * at true portrait proportions on shorter desktop/laptop monitors without squashing
+ * into a tablet ratio. On real mobile viewports (< 480px), no scaling is applied.
+ */
+function updateIPhoneFrameScale() {
+  const stage = document.getElementById("iphone-stage");
+  const device = document.getElementById("iphone-device");
+  if (!stage || !device) return;
+
+  if (window.innerWidth < 480) {
+    stage.style.width = "";
+    stage.style.height = "";
+    device.style.transform = "";
+    return;
+  }
+
+  const frameWidth = 450; // 430px viewport + 20px narrow bezel
+  const frameHeight = 952; // 932px viewport + 20px narrow bezel
+  const availWidth = Math.max(280, window.innerWidth - 32);
+  const availHeight = Math.max(480, window.innerHeight - 32);
+  const scale = Math.min(1, availWidth / frameWidth, availHeight / frameHeight);
+
+  stage.style.width = `${Math.round(frameWidth * scale)}px`;
+  stage.style.height = `${Math.round(frameHeight * scale)}px`;
+  device.style.transform = scale < 1 ? `scale(${scale})` : "";
+}
+
 document.addEventListener("DOMContentLoaded", () => {
+  // Maintain exact iPhone 15 Plus portrait proportions on desktop preview
+  updateIPhoneFrameScale();
+  window.addEventListener("resize", updateIPhoneFrameScale);
+
   // Load active demo session and that student's isolated account data before first render
   initDemoSession();
 
