@@ -1,0 +1,1825 @@
+/* ==========================================================================
+   Humber PrintConnect - Mid-Fidelity iOS Prototype Stylesheet
+   Reference: Hand-drawn wireframe sketches + iPhone 15 Plus (430px x 932px)
+   Palette: Minimal Navy (#0f2d59), Light Blue (#0284c7 / #e0f2fe), iOS Grays & White
+   ========================================================================== */
+
+/* --- CSS Variables --- */
+:root {
+  --color-navy-dark: #0a192f;
+  --color-navy: #0f2d59;
+  --color-navy-light: #1b4480;
+
+  --color-blue-accent: #0284c7;
+  --color-blue-light: #e0f2fe;
+  --color-blue-tint: #f0f7ff;
+  --color-blue-border: #bae6fd;
+
+  --color-white: #ffffff;
+  --color-ios-bg: #f2f2f7;
+  --color-gray-50: #f8fafc;
+  --color-gray-100: #f1f5f9;
+  --color-gray-200: #e2e8f0;
+  --color-gray-300: #cbd5e1;
+  --color-gray-400: #94a3b8;
+  --color-gray-500: #64748b;
+  --color-gray-700: #334155;
+  --color-gray-900: #0f172a;
+
+  /* Status Indicator Semantic Colors */
+  --status-available-text: #166534;
+  --status-available-bg: #dcfce7;
+  --status-available-border: #86efac;
+  --status-available-dot: #22c55e;
+
+  --status-inuse-text: #92400e;
+  --status-inuse-bg: #fef3c7;
+  --status-inuse-border: #fcd34d;
+  --status-inuse-dot: #f59e0b;
+
+  --status-out-text: #991b1b;
+  --status-out-bg: #fee2e2;
+  --status-out-border: #fca5a5;
+  --status-out-dot: #ef4444;
+
+  /* iPhone 15 Plus logical dimensions (430px x 932px) */
+  --app-width: 430px;
+  --app-min-height: 932px;
+  --font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-full: 9999px;
+
+  --shadow-sm: 0 1px 3px rgba(15, 45, 89, 0.06);
+  --shadow-md: 0 4px 12px rgba(15, 45, 89, 0.08);
+  --shadow-lg: 0 12px 24px rgba(15, 45, 89, 0.14);
+}
+
+/* --- Base Reset --- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: var(--font-family);
+  background-color: #e2e8f0;
+  color: var(--color-gray-900);
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+/* --- iPhone 15 Plus Mobile Container Frame --- */
+.app-frame {
+  width: 100%;
+  max-width: var(--app-width);
+  background-color: var(--color-ios-bg);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  box-shadow: 0 0 32px rgba(15, 45, 89, 0.14);
+}
+
+/* --- Top iOS Header --- */
+.app-header {
+  background-color: var(--color-navy);
+  color: var(--color-white);
+  padding: 14px 18px 16px;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  box-shadow: var(--shadow-sm);
+}
+
+.header-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 28px;
+  margin-bottom: 8px;
+}
+
+.header-left-slot {
+  display: flex;
+  align-items: center;
+}
+
+.brand-badge {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  background-color: rgba(255, 255, 255, 0.15);
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  color: var(--color-blue-light);
+}
+
+/* iOS-style Back Button inside Header */
+.header-back-btn {
+  background: none;
+  border: none;
+  color: var(--color-blue-light);
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  cursor: pointer;
+  padding: 2px 4px 2px 0;
+  transition: opacity 0.15s ease;
+}
+
+.header-back-btn:hover {
+  color: var(--color-white);
+}
+
+/* Existing Top-Right Campus Compass External Link Pill */
+.compass-quick-pill {
+  font-size: 0.72rem;
+  font-weight: 600;
+  background-color: rgba(255, 255, 255, 0.16);
+  color: var(--color-white);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 0.15s ease;
+}
+
+.compass-quick-pill:hover {
+  background-color: rgba(255, 255, 255, 0.28);
+  color: var(--color-white);
+}
+
+.header-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.header-title {
+  font-size: 1.45rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+/* --- Main Scrollable Content Area --- */
+.app-main {
+  flex: 1;
+  padding: 18px 16px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  animation: fadeIn 0.18s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==========================================================================
+   SCREEN 1: HOME (Wireframe Reference)
+   ========================================================================== */
+
+/* Hero Logo Card (Matches big rounded printer box at top of Sketch 1) */
+.home-hero-card {
+  background-color: #E3EFFB;
+  border: 1px solid var(--color-gray-200);
+  border-radius: var(--radius-lg);
+  padding: 24px 18px 20px;
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.home-logo-icon {
+  width: 68px;
+  height: 68px;
+  border-radius: 18px;
+  background-color: var(--color-blue-tint);
+  border: 1px solid var(--color-blue-border);
+  color: var(--color-navy);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 4px;
+}
+
+.home-hero-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--color-navy-dark);
+  letter-spacing: -0.015em;
+}
+
+.home-hero-subtitle {
+  font-size: 0.82rem;
+  color: var(--color-gray-500);
+}
+
+/* Compact Dynamic Status Overview Strip (Preserves 9-printer dashboard stats) */
+.stats-section {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.stats-section-title {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-gray-500);
+  padding-left: 2px;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.stat-card {
+  background-color: var(--color-white);
+  border: 1px solid var(--color-gray-200);
+  border-radius: var(--radius-md);
+  padding: 10px 4px;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.15s ease, transform 0.12s ease;
+  box-shadow: var(--shadow-sm);
+}
+
+.stat-card:hover {
+  border-color: var(--color-blue-accent);
+  transform: translateY(-1px);
+}
+
+.stat-number {
+  font-size: 1.25rem;
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: 2px;
+}
+
+.stat-label {
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--color-gray-500);
+  line-height: 1.15;
+}
+
+.stat-card.total .stat-number { color: var(--color-navy); }
+.stat-card.available .stat-number { color: var(--status-available-text); }
+.stat-card.in-use .stat-number { color: var(--status-inuse-text); }
+.stat-card.out .stat-number { color: var(--status-out-text); }
+
+/* Stacked Home Menu List Cards (Matches Sketch 1: Find a Printer, Report an Issue, Favorites, Campus Compass) */
+.menu-card-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.menu-action-card {
+  width: 100%;
+  background-color: var(--color-white);
+  border: 1px solid var(--color-gray-200);
+  border-radius: var(--radius-md);
+  padding: 16px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  text-align: left;
+  text-decoration: none;
+  color: var(--color-gray-900);
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.12s ease;
+}
+
+.menu-action-card:hover {
+  border-color: var(--color-blue-accent);
+  background-color: var(--color-gray-50);
+}
+
+.menu-action-card:active {
+  transform: scale(0.99);
+}
+
+.menu-card-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.menu-card-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background-color: var(--color-blue-tint);
+  color: var(--color-navy);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.menu-card-icon.icon-warning {
+  background-color: #fef3c7;
+  color: #b45309;
+}
+
+.menu-card-icon.icon-star {
+  background-color: #eff6ff;
+  color: #0284c7;
+}
+
+.menu-card-icon.icon-compass {
+  background-color: #ecfeff;
+  color: #0e7490;
+}
+
+.menu-card-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.menu-card-title {
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--color-navy-dark);
+}
+
+.menu-card-sub {
+  font-size: 0.78rem;
+  color: var(--color-gray-500);
+}
+
+.menu-card-chevron {
+  color: var(--color-gray-400);
+  flex-shrink: 0;
+}
+
+/* Prototype Disclaimer Notice (Clean, subtle footer card) */
+.prototype-notice {
+  background-color: var(--color-white);
+  border: 1px solid var(--color-gray-200);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  font-size: 0.74rem;
+  color: var(--color-gray-500);
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  line-height: 1.35;
+}
+
+.prototype-notice svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--color-blue-accent);
+}
+
+/* ==========================================================================
+   SCREEN 2: FIND A PRINTER (Wireframe Reference)
+   ========================================================================== */
+
+/* iOS Search Bar */
+.search-bar-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.search-bar-icon {
+  position: absolute;
+  left: 14px;
+  color: var(--color-gray-400);
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+}
+
+.search-input {
+  width: 100%;
+  background-color: var(--color-white);
+  border: 1px solid var(--color-gray-200);
+  border-radius: var(--radius-md);
+  padding: 12px 38px 12px 42px;
+  font-size: 0.95rem;
+  font-family: inherit;
+  color: var(--color-gray-900);
+  outline: none;
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.search-input:focus {
+  border-color: var(--color-blue-accent);
+  box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.14);
+}
+
+.search-clear-btn {
+  position: absolute;
+  right: 10px;
+  background: var(--color-gray-200);
+  color: var(--color-gray-700);
+  border: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  font-size: 0.85rem;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Status Filter Pills Row */
+.filter-pills {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+}
+
+.pill-btn {
+  background-color: var(--color-white);
+  border: 1px solid var(--color-gray-200);
+  color: var(--color-gray-700);
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 6px 13px;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.15s ease;
+}
+
+.pill-btn:hover {
+  background-color: var(--color-gray-100);
+}
+
+.pill-btn.active {
+  background-color: var(--color-navy);
+  color: var(--color-white);
+  border-color: var(--color-navy);
+}
+
+/* Location Cards List (Matches Sketch 2: LRC3 (Library), LRC4, Game Zone) */
+.location-card-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.location-select-card {
+  background-color: var(--color-white);
+  border: 1px solid var(--color-gray-200);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.location-select-card:hover {
+  border-color: var(--color-blue-accent);
+  box-shadow: var(--shadow-md);
+}
+
+.location-card-main {
+  width: 100%;
+  background: none;
+  border: none;
+  padding: 18px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.location-card-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.location-card-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background-color: var(--color-blue-tint);
+  border: 1px solid var(--color-blue-border);
+  color: var(--color-navy);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.location-card-info {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.location-card-name {
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--color-navy-dark);
+}
+
+.location-card-meta {
+  font-size: 0.78rem;
+  color: var(--color-gray-500);
+}
+
+.location-status-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.mini-status-tag {
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: var(--radius-full);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.mini-status-tag.avail {
+  background-color: var(--status-available-bg);
+  color: var(--status-available-text);
+}
+
+.mini-status-tag.inuse {
+  background-color: var(--status-inuse-bg);
+  color: var(--status-inuse-text);
+}
+
+.mini-status-tag.out {
+  background-color: var(--status-out-bg);
+  color: var(--status-out-text);
+}
+
+.mini-status-tag.queue {
+  background-color: var(--color-blue-tint);
+  color: var(--color-navy);
+  border: 1px solid var(--color-blue-border);
+}
+
+.location-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 16px;
+  background-color: var(--color-gray-50);
+  border-top: 1px solid var(--color-gray-100);
+}
+
+.location-room-label {
+  font-size: 0.75rem;
+  color: var(--color-gray-500);
+  font-weight: 500;
+}
+
+/* "Get Directions" button preserved for all 3 locations */
+.btn-get-directions {
+  background-color: var(--color-blue-tint);
+  border: 1px solid var(--color-blue-border);
+  color: var(--color-navy);
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: all 0.15s ease;
+}
+
+.btn-get-directions:hover {
+  background-color: var(--color-navy);
+  color: var(--color-white);
+  border-color: var(--color-navy);
+}
+
+/* ==========================================================================
+   SCREEN 3: PRINTER AVAILABILITY (Wireframe Reference)
+   ========================================================================== */
+
+.location-subbar {
+  background-color: var(--color-white);
+  border: 1px solid var(--color-gray-200);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  box-shadow: var(--shadow-sm);
+}
+
+.location-subbar-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.location-subbar-building {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--color-navy);
+}
+
+.location-subbar-room {
+  font-size: 0.75rem;
+  color: var(--color-gray-500);
+}
+
+/* Printer Availability Cards (Matches Sketch 3: Printer 1 - Available, Printer 2 - In Use, Printer 3 - Available) */
+.availability-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.printer-avail-card {
+  background-color: var(--color-white);
+  border: 1px solid var(--color-gray-200);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.printer-avail-card:hover {
+  border-color: var(--color-blue-border);
+  box-shadow: var(--shadow-md);
+}
+
+.printer-avail-top {
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  cursor: pointer;
+}
+
+.printer-avail-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.printer-avail-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background-color: var(--color-gray-100);
+  color: var(--color-navy);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.printer-avail-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.printer-avail-name {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--color-navy-dark);
+}
+
+.printer-avail-sub {
+  font-size: 0.74rem;
+  color: var(--color-gray-500);
+}
+
+.printer-avail-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+/* Favorite Star Button */
+.btn-fav-toggle {
+  background: none;
+  border: none;
+  color: var(--color-gray-300);
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.btn-fav-toggle:hover {
+  background-color: var(--color-gray-100);
+  color: #f59e0b;
+}
+
+.btn-fav-toggle.is-favorite {
+  color: #f59e0b;
+}
+
+/* Clear Status Indicator Badges */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: var(--radius-full);
+  border: 1px solid transparent;
+  width: fit-content;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.badge-available {
+  background-color: var(--status-available-bg);
+  border-color: var(--status-available-border);
+  color: var(--status-available-text);
+}
+.badge-available .status-dot { background-color: var(--status-available-dot); }
+
+.badge-in-use {
+  background-color: var(--status-inuse-bg);
+  border-color: var(--status-inuse-border);
+  color: var(--status-inuse-text);
+}
+.badge-in-use .status-dot { background-color: var(--status-inuse-dot); }
+
+.badge-out-of-order {
+  background-color: var(--status-out-bg);
+  border-color: var(--status-out-border);
+  color: var(--status-out-text);
+}
+.badge-out-of-order .status-dot { background-color: var(--status-out-dot); }
+
+/* Bottom Row of Printer Availability Card */
+.printer-avail-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 16px;
+  background-color: var(--color-gray-50);
+  border-top: 1px solid var(--color-gray-100);
+  gap: 8px;
+}
+
+.printer-quick-meta {
+  font-size: 0.74rem;
+  color: var(--color-gray-500);
+  font-weight: 500;
+}
+
+.printer-card-btns {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-card-details {
+  background-color: var(--color-navy);
+  color: var(--color-white);
+  border: none;
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 5px 11px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+.btn-card-details:hover {
+  background-color: var(--color-navy-light);
+}
+
+.btn-card-report {
+  background: var(--color-white);
+  border: 1px solid var(--color-gray-300);
+  color: var(--color-gray-700);
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.btn-card-report:hover {
+  border-color: var(--color-blue-accent);
+  color: var(--color-navy);
+  background-color: var(--color-blue-tint);
+}
+
+/* ==========================================================================
+   PRINTER DETAILS VIEW (Preserved Functionality)
+   ========================================================================== */
+
+.details-view {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.details-header-card {
+  background-color: var(--color-white);
+  border: 1px solid var(--color-gray-200);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.details-printer-name {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--color-navy-dark);
+}
+
+.details-location-sub {
+  font-size: 0.82rem;
+  color: var(--color-gray-500);
+  margin-top: 2px;
+}
+
+.details-section-card {
+  background-color: var(--color-white);
+  border: 1px solid var(--color-gray-200);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.details-card-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.details-card-title {
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-gray-500);
+}
+
+.details-info-table {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.84rem;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--color-gray-100);
+}
+
+.info-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.info-label {
+  color: var(--color-gray-500);
+  font-weight: 500;
+}
+
+.info-value {
+  color: var(--color-gray-900);
+  font-weight: 700;
+  text-align: right;
+}
+
+.paper-progress-track {
+  width: 100%;
+  height: 6px;
+  background-color: var(--color-gray-200);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+
+.paper-progress-bar {
+  height: 100%;
+  border-radius: var(--radius-full);
+}
+
+.bar-high { background-color: var(--status-available-dot); }
+.bar-mid { background-color: var(--status-inuse-dot); }
+.bar-low { background-color: var(--status-out-dot); }
+
+.features-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.feature-pill {
+  font-size: 0.74rem;
+  background-color: var(--color-blue-tint);
+  border: 1px solid var(--color-blue-border);
+  color: var(--color-navy);
+  padding: 4px 9px;
+  border-radius: 6px;
+  font-weight: 600;
+}
+
+.status-notes-box {
+  background-color: var(--color-gray-50);
+  border: 1px solid var(--color-gray-200);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  font-size: 0.82rem;
+  color: var(--color-gray-700);
+  line-height: 1.45;
+}
+
+.btn-print-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.btn-print-document {
+  width: 100%;
+  background-color: var(--color-blue-accent);
+  color: var(--color-white);
+  border: none;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  padding: 13px 16px;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-shadow: var(--shadow-sm);
+  transition: background-color 0.15s ease, opacity 0.15s ease, transform 0.12s ease;
+}
+
+.btn-print-document:hover:not(:disabled) {
+  background-color: var(--color-navy-light);
+}
+
+.btn-print-document:active:not(:disabled) {
+  transform: scale(0.99);
+}
+
+.btn-print-document:disabled {
+  background-color: var(--color-gray-400);
+  color: var(--color-white);
+  opacity: 0.45;
+  filter: blur(0.6px);
+  cursor: not-allowed;
+  pointer-events: none;
+  box-shadow: none;
+}
+
+.print-disabled-note {
+  font-size: 0.74rem;
+  color: var(--color-gray-500);
+  text-align: center;
+  line-height: 1.35;
+}
+
+/* Visually hidden file input (iPhone / iPad Safari compatible via <label>) */
+.sr-only-file-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.file-picker-box {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 18px 14px;
+  border: 1.5px dashed var(--color-blue-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-blue-tint);
+  color: var(--color-navy);
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+  margin-bottom: 12px;
+}
+
+.file-picker-box:hover {
+  border-color: var(--color-blue-accent);
+  background-color: var(--color-blue-light);
+}
+
+.file-picker-title {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--color-navy);
+}
+
+.file-picker-hint {
+  font-size: 0.74rem;
+  color: var(--color-gray-500);
+}
+
+.selected-file-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background-color: var(--color-gray-50);
+  border: 1px solid var(--color-gray-200);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  margin-bottom: 12px;
+}
+
+.selected-file-icon {
+  color: var(--color-blue-accent);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+}
+
+.selected-file-info {
+  min-width: 0;
+  flex: 1;
+}
+
+.selected-file-label {
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-gray-500);
+}
+
+.selected-file-name {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--color-navy-dark);
+  word-break: break-word;
+}
+
+.btn-primary:disabled {
+  background-color: var(--color-gray-300);
+  color: var(--color-gray-500);
+  cursor: not-allowed;
+}
+
+.print-confirm-view {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+}
+
+.print-confirm-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background-color: var(--status-available-bg);
+  color: var(--status-available-text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.print-confirm-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--color-navy-dark);
+}
+
+.print-confirm-sub {
+  font-size: 0.82rem;
+  color: var(--color-gray-700);
+  line-height: 1.4;
+}
+
+.print-confirm-summary {
+  width: 100%;
+  background-color: var(--color-gray-50);
+  border: 1px solid var(--color-gray-200);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.btn-report-prominent {
+  background-color: var(--color-navy);
+  color: var(--color-white);
+  border: none;
+  font-size: 0.9rem;
+  font-weight: 700;
+  padding: 13px 16px;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-shadow: var(--shadow-sm);
+  transition: background-color 0.15s ease;
+}
+
+.btn-report-prominent:hover {
+  background-color: var(--color-navy-light);
+}
+
+/* ==========================================================================
+   PROFILE & EMPTY STATES
+   ========================================================================== */
+
+.profile-card {
+  background-color: var(--color-white);
+  border: 1px solid var(--color-gray-200);
+  border-radius: var(--radius-md);
+  padding: 18px 16px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  box-shadow: var(--shadow-sm);
+}
+
+.profile-avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background-color: var(--color-blue-light);
+  color: var(--color-navy);
+  font-size: 1.2rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.profile-avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 35%;
+  display: block;
+}
+
+.profile-name {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--color-navy-dark);
+}
+
+.profile-meta {
+  font-size: 0.78rem;
+  color: var(--color-gray-500);
+}
+
+/* Profile Sign Out Button */
+.btn-signout {
+  width: 100%;
+  background-color: var(--color-white);
+  color: var(--status-out-text);
+  border: 1px solid var(--status-out-border);
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  padding: 13px 16px;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-shadow: var(--shadow-sm);
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+}
+
+.btn-signout:hover {
+  background-color: var(--status-out-bg);
+  border-color: var(--status-out-dot);
+}
+
+.btn-signout:active {
+  transform: scale(0.99);
+}
+
+.signout-confirm-text {
+  font-size: 0.86rem;
+  color: var(--color-gray-700);
+  line-height: 1.45;
+  margin-bottom: 4px;
+}
+
+.btn-danger {
+  background-color: var(--status-out-text);
+  color: var(--color-white);
+  border: none;
+  padding: 9px 16px;
+  border-radius: var(--radius-sm);
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+
+.btn-danger:hover {
+  opacity: 0.9;
+}
+
+/* ==========================================================================
+   DEMO STUDENT LOGIN SCREEN
+   ========================================================================== */
+
+.login-view {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.login-form-card {
+  background-color: var(--color-white);
+  border: 1px solid var(--color-gray-200);
+  border-radius: var(--radius-md);
+  padding: 18px 16px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.login-card-header {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.login-card-title {
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--color-navy-dark);
+}
+
+.login-card-sub {
+  font-size: 0.78rem;
+  color: var(--color-gray-500);
+}
+
+.login-input {
+  width: 100%;
+  padding: 11px 12px;
+  font-size: 1rem;
+  font-family: inherit;
+  border: 1px solid var(--color-gray-300);
+  border-radius: var(--radius-sm);
+  outline: none;
+  background-color: var(--color-white);
+  color: var(--color-gray-900);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.login-input:focus {
+  border-color: var(--color-blue-accent);
+  box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.14);
+}
+
+.password-input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.login-password-input {
+  padding-right: 64px;
+}
+
+.btn-toggle-password {
+  position: absolute;
+  right: 8px;
+  background: none;
+  border: none;
+  color: var(--color-blue-accent);
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 6px 8px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.btn-toggle-password:hover {
+  background-color: var(--color-blue-tint);
+  color: var(--color-navy);
+}
+
+.login-helper-text {
+  font-size: 0.72rem;
+  color: var(--color-gray-500);
+  margin-top: 4px;
+}
+
+.login-error-text {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--status-out-text);
+  background-color: var(--status-out-bg);
+  border: 1px solid var(--status-out-border);
+  border-radius: var(--radius-sm);
+  padding: 8px 10px;
+}
+
+.btn-signin-submit {
+  width: 100%;
+  background-color: var(--color-navy);
+  color: var(--color-white);
+  border: none;
+  font-family: inherit;
+  font-size: 0.94rem;
+  font-weight: 700;
+  padding: 13px 16px;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: background-color 0.15s ease, transform 0.12s ease;
+}
+
+.btn-signin-submit:hover {
+  background-color: var(--color-navy-light);
+}
+
+.btn-signin-submit:active {
+  transform: scale(0.99);
+}
+
+.empty-state-box {
+  background-color: var(--color-white);
+  border: 1px dashed var(--color-gray-300);
+  border-radius: var(--radius-md);
+  padding: 28px 18px;
+  text-align: center;
+  color: var(--color-gray-500);
+  font-size: 0.86rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.section-heading-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 2px;
+}
+
+.section-heading {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--color-navy);
+}
+
+.section-count {
+  font-size: 0.76rem;
+  color: var(--color-gray-500);
+  font-weight: 500;
+}
+
+/* ==========================================================================
+   FIXED iOS BOTTOM TAB BAR (Home, Printers, Map, Profile)
+   ========================================================================== */
+
+.bottom-nav {
+  position: sticky;
+  bottom: 0;
+  width: 100%;
+  background-color: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(10px);
+  border-top: 1px solid var(--color-gray-200);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding: 8px 8px 12px;
+  z-index: 30;
+  flex-shrink: 0;
+  box-shadow: 0 -2px 12px rgba(15, 45, 89, 0.05);
+}
+
+.nav-item {
+  background: none;
+  border: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--color-gray-500);
+  cursor: pointer;
+  padding: 4px 6px;
+  border-radius: var(--radius-sm);
+  transition: color 0.15s ease;
+}
+
+.nav-item:hover {
+  color: var(--color-navy);
+}
+
+.nav-item.active {
+  color: var(--color-navy);
+}
+
+.nav-item.active .nav-icon {
+  stroke: var(--color-blue-accent);
+}
+
+/* ==========================================================================
+   MODALS (Campus Compass Guide & Report an Issue)
+   ========================================================================== */
+
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(10, 25, 47, 0.55);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  z-index: 50;
+  padding: 0 12px 12px;
+}
+
+.modal-content {
+  background-color: var(--color-white);
+  width: 100%;
+  max-width: var(--app-width);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  box-shadow: var(--shadow-lg);
+  animation: slideUp 0.2s ease-out;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.modal-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--color-navy);
+}
+
+.modal-close-btn {
+  background: none;
+  border: none;
+  font-size: 1.45rem;
+  line-height: 1;
+  color: var(--color-gray-500);
+  cursor: pointer;
+  padding: 4px;
+}
+
+.modal-field {
+  margin-bottom: 12px;
+}
+
+.modal-label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--color-gray-700);
+  margin-bottom: 5px;
+}
+
+.modal-select,
+.modal-textarea {
+  width: 100%;
+  padding: 10px 12px;
+  font-size: 0.88rem;
+  font-family: inherit;
+  border: 1px solid var(--color-gray-300);
+  border-radius: var(--radius-sm);
+  outline: none;
+  background-color: var(--color-white);
+  color: var(--color-gray-900);
+}
+
+.modal-select:focus,
+.modal-textarea:focus {
+  border-color: var(--color-blue-accent);
+  box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.14);
+}
+
+.modal-textarea {
+  resize: vertical;
+  min-height: 70px;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.btn-secondary {
+  background-color: var(--color-gray-100);
+  color: var(--color-gray-700);
+  border: 1px solid var(--color-gray-300);
+  padding: 9px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-primary {
+  background-color: var(--color-navy);
+  color: var(--color-white);
+  border: none;
+  padding: 9px 16px;
+  border-radius: var(--radius-sm);
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-primary:hover {
+  background-color: var(--color-navy-light);
+}
+
+/* Campus Compass Modal Content */
+.compass-target-box {
+  background-color: var(--color-blue-tint);
+  border: 1px solid var(--color-blue-border);
+  border-radius: var(--radius-md);
+  padding: 12px;
+  margin-bottom: 12px;
+}
+
+.compass-target-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--color-navy);
+  margin-bottom: 2px;
+}
+
+.compass-target-sub {
+  font-size: 0.78rem;
+  color: var(--color-gray-700);
+  line-height: 1.35;
+}
+
+.compass-search-instruction-box {
+  background-color: var(--color-gray-50);
+  border: 1px dashed var(--color-gray-300);
+  border-radius: var(--radius-sm);
+  padding: 10px;
+  margin-bottom: 12px;
+}
+
+.compass-search-label {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--color-gray-500);
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.compass-search-badge {
+  display: inline-block;
+  background-color: var(--color-navy);
+  color: var(--color-white);
+  padding: 5px 12px;
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.compass-steps-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.compass-step-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 0.8rem;
+  color: var(--color-gray-700);
+  line-height: 1.35;
+}
+
+.compass-step-num {
+  width: 20px;
+  height: 20px;
+  background-color: var(--color-blue-light);
+  color: var(--color-navy);
+  font-weight: 700;
+  font-size: 0.72rem;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.compass-store-section {
+  border-top: 1px solid var(--color-gray-200);
+  padding-top: 12px;
+  margin-top: 10px;
+}
+
+.compass-store-title {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--color-navy);
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.compass-store-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.store-btn {
+  background-color: var(--color-gray-900);
+  color: var(--color-white);
+  text-decoration: none;
+  padding: 10px 10px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.store-btn:hover {
+  opacity: 0.88;
+}
+
+.compass-disclaimer-note {
+  font-size: 0.72rem;
+  color: var(--color-gray-500);
+  line-height: 1.35;
+  margin-top: 6px;
+  background-color: var(--color-gray-50);
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-gray-200);
+}
+
+/* --- Toast Feedback Notice --- */
+.toast-notice {
+  position: fixed;
+  bottom: 84px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: var(--color-navy-dark);
+  color: var(--color-white);
+  padding: 10px 18px;
+  border-radius: var(--radius-full);
+  font-size: 0.8rem;
+  font-weight: 500;
+  box-shadow: var(--shadow-lg);
+  z-index: 60;
+  animation: fadeInOut 2.8s forwards;
+  pointer-events: none;
+  text-align: center;
+  max-width: 90%;
+}
+
+@keyframes fadeInOut {
+  0% { opacity: 0; transform: translate(-50%, 10px); }
+  15% { opacity: 1; transform: translate(-50%, 0); }
+  85% { opacity: 1; transform: translate(-50%, 0); }
+  100% { opacity: 0; transform: translate(-50%, -10px); }
+}
+
+/* Desktop preview frame styled around iPhone 15 Plus dimensions (430px x 932px) */
+@media (min-width: 480px) {
+  body {
+    padding: 20px 0;
+    align-items: center;
+  }
+  .app-frame {
+    border-radius: 36px;
+    border: 6px solid #1e293b;
+    overflow: hidden;
+    height: min(var(--app-min-height), calc(100vh - 40px));
+    min-height: 0;
+  }
+  .app-main {
+    overflow-y: auto;
+  }
+}

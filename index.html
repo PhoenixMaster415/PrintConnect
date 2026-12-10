@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Humber PrintConnect | North Campus</title>
+
+  <!-- Mobile Web App Capability -->
+  <meta name="theme-color" content="#0f2d59" />
+  <meta name="description"
+    content="Humber PrintConnect - Locate campus printers, check simulated availability, view details, report issues, and open Campus Compass." />
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+  <!-- Fallback if JavaScript is disabled -->
+  <noscript>
+    <div style="padding: 24px; text-align: center; font-family: sans-serif;">
+      <h2>JavaScript Required</h2>
+      <p>Please enable JavaScript to use Humber PrintConnect.</p>
+    </div>
+  </noscript>
+
+  <!-- iPhone 15 Plus Mobile App Frame (430px x 932px viewport) -->
+  <div class="app-frame">
+    <!-- Top iOS Navigation Header -->
+    <header class="app-header">
+      <div class="header-top-row">
+        <!-- Dynamic Left Side: Back button on sub-screens OR Humber North badge on Home -->
+        <div id="header-left-slot" class="header-left-slot">
+          <span class="brand-badge">Humber North</span>
+        </div>
+
+        <!-- Existing Top-Right Campus Compass External Link -->
+        <a id="header-compass-btn" class="compass-quick-pill"
+          href="https://play.google.com/store/apps/details?id=ca.humber.campus" target="_blank"
+          rel="noopener noreferrer" title="Open Humber Campus Compass app in a new tab">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
+          </svg>
+          <span>Campus Compass</span>
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" style="opacity: 0.85;">
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+            <polyline points="15 3 21 3 21 9"></polyline>
+            <line x1="10" y1="14" x2="21" y2="3"></line>
+          </svg>
+        </a>
+      </div>
+
+      <!-- Screen Title (Updates dynamically per screen: Humber PrintConnect / Find a Printer / LRC3 (Library) / etc.) -->
+      <div class="header-title-row">
+        <h1 id="header-screen-title" class="header-title">Humber PrintConnect</h1>
+      </div>
+    </header>
+
+    <!-- Main Scrollable Screen Content -->
+    <main id="app-content" class="app-main">
+      <!-- Dynamic Views rendered by js/app.js:
+           Screen 1: Home
+           Screen 2: Find a Printer
+           Screen 3: Printer Availability (by location)
+           Plus: Printer Details, Favorites, Profile -->
+    </main>
+
+    <!-- Fixed iOS Bottom Tab Navigation (Matches Wireframe: Home, Printers, Map, Profile) -->
+    <nav class="bottom-nav" aria-label="Primary Navigation">
+      <button id="nav-home-btn" class="nav-item active" type="button">
+        <svg class="nav-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1V9.5z"></path>
+        </svg>
+        <span>Home</span>
+      </button>
+
+      <button id="nav-printers-btn" class="nav-item" type="button">
+        <svg class="nav-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="6 9 6 2 18 2 18 9"></polyline>
+          <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+          <rect x="6" y="14" width="12" height="8"></rect>
+        </svg>
+        <span>Printers</span>
+      </button>
+
+      <button id="nav-map-btn" class="nav-item" type="button">
+        <svg class="nav-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"></circle>
+          <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
+        </svg>
+        <span>Map</span>
+      </button>
+
+      <button id="nav-profile-btn" class="nav-item" type="button">
+        <svg class="nav-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+          <circle cx="12" cy="7" r="4"></circle>
+        </svg>
+        <span>Profile</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Campus Compass Navigation Guide Modal Dialog -->
+  <div id="compass-modal" class="modal-overlay" style="display: none;">
+    <div class="modal-content">
+      <div class="modal-header">
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0284c7" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
+          </svg>
+          <h3 class="modal-title">Humber Campus Compass</h3>
+        </div>
+        <button id="compass-close-btn" class="modal-close-btn" type="button" aria-label="Close modal">&times;</button>
+      </div>
+
+      <div id="compass-modal-body">
+        <!-- Injected dynamically by js/app.js based on selected location -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Report Problem Modal Dialog -->
+  <div id="report-modal" class="modal-overlay" style="display: none;">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 class="modal-title">Report an Issue</h3>
+        <button id="modal-close-btn" class="modal-close-btn" type="button" aria-label="Close modal">&times;</button>
+      </div>
+
+      <form id="report-form">
+        <div class="modal-field">
+          <label class="modal-label" for="report-printer-select">Select Printer:</label>
+          <select id="report-printer-select" class="modal-select" required>
+            <!-- Options populated dynamically from PRINTERS_DATA -->
+          </select>
+        </div>
+
+        <div class="modal-field">
+          <label class="modal-label" for="report-problem-type">Problem Type:</label>
+          <select id="report-problem-type" class="modal-select" required>
+            <option value="Paper Jam">Paper Jam / Stuck Paper</option>
+            <option value="Out of Paper">Out of Paper (Trays Empty)</option>
+            <option value="Toner / Print Quality">Low Toner / Faded / Smudged Print</option>
+            <option value="Screen Frozen / Hardware Error">Screen Frozen / Hardware Error</option>
+            <option value="Card Reader Failure">Student Card Tap Not Working</option>
+            <option value="Queue Stuck">Jobs Stuck in Queue</option>
+          </select>
+        </div>
+
+        <div class="modal-field">
+          <label class="modal-label" for="report-notes">Additional Details (Optional):</label>
+          <textarea id="report-notes" class="modal-textarea"
+            placeholder="Describe the problem (e.g., error message on screen, tray number)..."></textarea>
+        </div>
+
+        <div class="modal-field">
+          <label class="modal-label" for="report-status-update">Update Status to (Simulated):</label>
+          <select id="report-status-update" class="modal-select">
+            <option value="Out of Order">Out of Order (Recommended for jams/hardware errors)</option>
+            <option value="In Use">In Use (For long queues / active jobs)</option>
+            <option value="Available">Available (If issue was resolved)</option>
+          </select>
+        </div>
+
+        <div class="modal-actions">
+          <button id="modal-cancel-btn" type="button" class="btn-secondary">Cancel</button>
+          <button type="submit" class="btn-primary">Submit Report</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Sign Out Confirmation Modal Dialog -->
+  <div id="signout-modal" class="modal-overlay" style="display: none;">
+    <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="signout-modal-title">
+      <div class="modal-header">
+        <h3 id="signout-modal-title" class="modal-title">Sign Out</h3>
+        <button id="signout-close-btn" class="modal-close-btn" type="button" aria-label="Close modal">&times;</button>
+      </div>
+
+      <p class="signout-confirm-text">
+        Are you sure you want to sign out of Humber PrintConnect? You will be returned to the demo student login screen.
+      </p>
+
+      <div class="modal-actions">
+        <button id="signout-cancel-btn" type="button" class="btn-secondary">Cancel</button>
+        <button id="signout-confirm-btn" type="button" class="btn-danger">Sign Out</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Print Document Modal Dialog (Simulated Prototype Flow) -->
+  <div id="print-modal" class="modal-overlay" style="display: none;">
+    <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="print-modal-title">
+      <div class="modal-header">
+        <h3 id="print-modal-title" class="modal-title">Print Document</h3>
+        <button id="print-close-btn" class="modal-close-btn" type="button" aria-label="Close modal">&times;</button>
+      </div>
+
+      <div id="print-modal-body">
+        <!-- Injected dynamically by js/app.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Feedback -->
+  <div id="toast-message" class="toast-notice" style="display: none;"></div>
+
+  <!-- Local Simulated Data Script -->
+  <script src="js/data.js"></script>
+
+  <!-- Main Application JavaScript -->
+  <script src="js/app.js"></script>
+</body>
+
+</html>
